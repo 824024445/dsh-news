@@ -1,0 +1,11 @@
+# bundle patch for the dsh-news plugin: inserts its plugin row into the
+# web profile roster. Install with:
+#   dsh plugin --profile <profile> add link:~/CodeBuddy/个人成长/.dsh-plugins/dsh-news
+#
+# 宿主半(exports ".")跑在 host 进程,注册 /api/news/* 同源路由(抓取/入库/AI 消费);
+# 浏览器半(exports "./client",由 dsh.client 声明自动 serve 到
+# /plugins/<id>/client.js)在 web GUI 加载,向官方插槽
+# sidebar.panellist + main 注册「资讯」入口与页面。
+- insert:
+    - id: ui-news
+      name: '@wangduo13/dsh-news'

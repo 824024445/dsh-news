@@ -1,0 +1,59 @@
+{
+  "name": "@wangduo13/dsh-news",
+  "description": "DSH Web GUI 资讯模块:RSS/Atom 订阅入库 + AI 统一消费(简报/归类/要点/去重排序),数据以 JSON 文件落盘到工作区 news/ 目录。",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "react": ">=18.2.0 <19",
+    "@deepseek-ai/cordis": ">=4.0.0 <5"
+  },
+  "files": [
+    "lib/**/*.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "echo 'no build step: plain JS'",
+    "test": "node test/host-harness.mjs"
+  },
+  "author": "wangduo13 (https://github.com/824024445)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/824024445/dsh-news.git"
+  },
+  "homepage": "https://github.com/824024445/dsh-news#readme",
+  "bugs": {
+    "url": "https://github.com/824024445/dsh-news/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "rss",
+    "atom",
+    "news",
+    "ai",
+    "reader"
+  ]
+}

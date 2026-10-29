@@ -35,8 +35,8 @@
   ],
   "license": "Apache-2.0",
   "scripts": {
-    "build": "echo 'no build step: plain JS'",
-    "test": "node test/host-harness.mjs"
+    "test": "node test/host-harness.mjs",
+    "prepublishOnly": "node --check lib/index.js && node --check lib/client.js && node test/host-harness.mjs"
   },
   "author": "wangduo13 (https://github.com/824024445)",
   "repository": {
@@ -55,5 +55,9 @@
     "news",
     "ai",
     "reader"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }

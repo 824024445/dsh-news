@@ -16,16 +16,16 @@ cleanup() {
 trap cleanup EXIT
 
 mkdir -p "$PROFILE/node_modules/@wangduo13"
-ln -sfn "$PLUGIN_DIR" "$PROFILE/node_modules/@wangduo13/dsh-news"
+ln -sfn "$PLUGIN_DIR" "$PROFILE/node_modules/@wangduo829/dsh-news"
 cat > "$PROFILE/package.json" <<EOF
 {
   "name": "dsh-profile-verify",
   "private": true,
-  "dependencies": { "@wangduo13/dsh-news": "link:$PLUGIN_DIR" },
+  "dependencies": { "@wangduo829/dsh-news": "link:$PLUGIN_DIR" },
   "dsh": { "profile": { "bundles": [
     "@deepseek-ai/dsh-base",
     "@deepseek-ai/dsh-web-app",
-    "@wangduo13/dsh-news"
+    "@wangduo829/dsh-news"
   ] } }
 }
 EOF

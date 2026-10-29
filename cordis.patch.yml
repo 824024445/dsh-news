@@ -8,4 +8,4 @@
 # sidebar.panellist + main 注册「资讯」入口与页面。
 - insert:
     - id: ui-news
-      name: '@wangduo13/dsh-news'
+      name: '@wangduo829/dsh-news'

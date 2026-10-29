@@ -1,4 +1,4 @@
-# @wangduo13/dsh-news · 资讯模块
+# @wangduo829/dsh-news · 资讯模块
 
 DSH(DeepSeek Harness)插件:RSS/Atom 订阅 + 增量抓取 + AI「统一消费」(一次调用产出
 今日简报 / 主题归类 / 逐条一句话要点 / 去重与重要性排序)。
@@ -48,12 +48,12 @@ dsh plugin --profile <profile> add link:~/CodeBuddy/个人成长/.dsh-plugins/ds
 ```
 
 `dsh plugin add` 会调用 profile 内的 pnpm 装上这个 link 依赖,并把
-`@wangduo13/dsh-news` 追加进 `dsh.profile.bundles`(因为它声明了 `dsh.bundle.patch`)。
+`@wangduo829/dsh-news` 追加进 `dsh.profile.bundles`(因为它声明了 `dsh.bundle.patch`)。
 之后:
 
 - **宿主半**(`lib/index.js`)在进程启动时由 cordis 加载 → 注册 `/api/news/*` 路由;
 - **浏览器半**(`lib/client.js`)由 `dsh-client-modules` 以
-  `/plugins/@wangduo13/dsh-news/client.js` 形式下发给前端并执行。
+  `/plugins/@wangduo829/dsh-news/client.js` 形式下发给前端并执行。
 
 ### 改动如何生效
 

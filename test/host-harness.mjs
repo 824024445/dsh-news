@@ -117,7 +117,7 @@ async function main() {
 
   const PORT = Number(process.env.DSH_NEWS_TEST_PORT || 18877);
   let app = await boot(PORT);
-  check("插件挂载:注册了 14 条路由", app.routes.size === 14, app.routes.size + " 条");
+  check("插件挂载:注册了 15 条路由", app.routes.size === 15, app.routes.size + " 条");
 
   /* ---------- 1. 探活 ---------- */
   let r = await api(app.base, "/api/news/health");
@@ -235,6 +235,10 @@ async function main() {
         (d.items || []).slice(0, 3).map((it) => "★" + it.importance + " " + it.oneLine).join(" | "));
       check("去重与重要性排序", Array.isArray(d.priorities) && d.priorities.length === d.items.length,
         "priorities=" + d.priorities?.length);
+      const consumed = await api(app.base, "/api/news/items?filter=all&limit=300");
+      const marked = (consumed.json?.items || []).filter((it) => typeof it.aiAt === "string" && it.aiAt !== "");
+      check("简报消费过的条目打上 aiAt(7 天保留豁免)", marked.length > 0,
+        "aiAt 条数=" + marked.length + ",其中 retention=ai 的=" + marked.filter((it) => it.retention === "ai").length);
       globalThis.__digestId = d.id;
     } else {
       check("AI 生成统一消费简报", false, "HTTP " + r.status + " " + (r.json?.error || r.text.slice(0, 200)));

@@ -1,7 +1,7 @@
 {
   "name": "@wangduo829/dsh-news",
-  "description": "DSH Web GUI 资讯模块:RSS/Atom 订阅入库 + AI 统一消费(简报/归类/要点/去重排序),数据以 JSON 文件落盘到工作区 news/ 目录。",
-  "version": "0.1.0",
+  "description": "DSH Web GUI 资讯模块:RSS/Atom 订阅入库 + 应用内正文阅读 + AI 统一消费(简报/归类/要点/去重排序);数据以 JSON 落盘到工作区 news/ 目录,默认保留 7 天(收藏与 AI 消费豁免)。",
+  "version": "0.3.9",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -36,7 +36,11 @@
   "license": "Apache-2.0",
   "scripts": {
     "test": "node test/host-harness.mjs",
-    "prepublishOnly": "node --check lib/index.js && node --check lib/client.js && node test/host-harness.mjs"
+    "test:reader": "node test/reader-harness.mjs",
+    "test:ui": "node test/ui-harness.mjs",
+    "prepublishOnly": "node --check lib/index.js && node --check lib/client.js && node test/extract-fixtures.mjs && node test/reader-harness.mjs && node test/digest-runtime.mjs",
+    "test:extract": "node test/extract-fixtures.mjs",
+    "test:digest": "node test/digest-runtime.mjs"
   },
   "author": "wangduo829 (https://github.com/824024445)",
   "repository": {
